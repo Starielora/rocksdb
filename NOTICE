@@ -1,0 +1,9 @@
+Source modifications: Starielora, 22.10.2025
+Changes concern trivially exposing iterator unprepared values of RocksDB C interface:
+c.h:
+- added extern ROCKSDB_LIBRARY_API bool rocksdb_iter_prepare_value(rocksdb_iterator_t*);
+- added extern ROCKSDB_LIBRARY_API void rocksdb_readoptions_set_allow_unprepared_value(rocksdb_readoptions_t*, bool);
+
+c.cc:
+- added trivial implementation of rocksdb_iter_prepare_value(rocksdb_iterator_t*)
+- added trivial implementation of rocksdb_readoptions_set_allow_unprepared_value(rocksdb_readoptions_t*, bool)

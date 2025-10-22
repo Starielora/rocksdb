@@ -7,6 +7,9 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file. See the AUTHORS file for names of contributors.
 
+// Modifications: Starielora, 22.10.2025
+// - added trivial implementations for rocksdb_iter_prepare_value(rocksdb_iterator_t*) and rocksdb_readoptions_set_allow_unprepared_value(rocksdb_readoptions_t*, bool)
+
 #include "rocksdb/c.h"
 
 #include <cstdlib>
@@ -2059,6 +2062,10 @@ const char* rocksdb_iter_value(const rocksdb_iterator_t* iter, size_t* vlen) {
   Slice s = iter->rep->value();
   *vlen = s.size();
   return s.data();
+}
+
+bool rocksdb_iter_prepare_value(rocksdb_iterator_t* iter) {
+  return iter->rep->PrepareValue();
 }
 
 const char* rocksdb_iter_timestamp(const rocksdb_iterator_t* iter,
@@ -5144,6 +5151,10 @@ rocksdb_readoptions_t* rocksdb_readoptions_create() {
 }
 
 void rocksdb_readoptions_destroy(rocksdb_readoptions_t* opt) { delete opt; }
+
+void rocksdb_readoptions_set_allow_unprepared_value(rocksdb_readoptions_t* opt, bool val) {
+  opt->rep.allow_unprepared_value = val;
+}
 
 void rocksdb_readoptions_set_verify_checksums(rocksdb_readoptions_t* opt,
                                               unsigned char v) {

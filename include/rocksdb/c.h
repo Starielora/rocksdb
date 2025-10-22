@@ -42,6 +42,10 @@
   (5) All of the pointer arguments must be non-NULL.
 */
 
+// Modifications: Starielora, 22.10.2025
+// - added extern ROCKSDB_LIBRARY_API bool rocksdb_iter_prepare_value(rocksdb_iterator_t*);
+// - added extern ROCKSDB_LIBRARY_API void rocksdb_readoptions_set_allow_unprepared_value(rocksdb_readoptions_t*, bool);
+
 #pragma once
 
 #ifdef _WIN32
@@ -760,6 +764,7 @@ extern ROCKSDB_LIBRARY_API void rocksdb_iter_get_error(
     const rocksdb_iterator_t*, char** errptr);
 extern ROCKSDB_LIBRARY_API void rocksdb_iter_refresh(
     const rocksdb_iterator_t* iter, char** errptr);
+extern ROCKSDB_LIBRARY_API bool rocksdb_iter_prepare_value(rocksdb_iterator_t*);
 
 extern ROCKSDB_LIBRARY_API void rocksdb_wal_iter_next(
     rocksdb_wal_iterator_t* iter);
@@ -2157,6 +2162,8 @@ extern ROCKSDB_LIBRARY_API rocksdb_readoptions_t* rocksdb_readoptions_create(
     void);
 extern ROCKSDB_LIBRARY_API void rocksdb_readoptions_destroy(
     rocksdb_readoptions_t*);
+
+extern ROCKSDB_LIBRARY_API void rocksdb_readoptions_set_allow_unprepared_value(rocksdb_readoptions_t*, bool);
 extern ROCKSDB_LIBRARY_API void rocksdb_readoptions_set_verify_checksums(
     rocksdb_readoptions_t*, unsigned char);
 extern ROCKSDB_LIBRARY_API unsigned char
